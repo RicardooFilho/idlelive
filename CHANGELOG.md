@@ -2,6 +2,15 @@
 
 Mudanças do IdleLive, da mais recente para a mais antiga.
 
+## 03/12/2026
+
+### Novidades
+- **Resgate em lote** no Pokeidle (um botão na Twitch e outro na Kick): escolha a conta e quantos XP, Capture Boost e Shiny Lure quer. O plano aparece na hora, com o saldo dessa conta nas lives no ar, começando pela recompensa mais barata. Você confere e confirma; os resgates saem um por vez e, se um falhar, o painel tenta outra live.
+- **Ver todos os canais**: clique em **Canal**, **Espectadores**, **Saldo** ou **Ganho** para ordenar a lista por essa coluna. A escolha fica guardada.
+
+### Mudanças
+- As contas de pontos (Pokeidle na Twitch e na Kick, LoLdle na Kick) não assistem mais a live de quem não tem nenhuma recompensa do jogo na loja. O canal continua na lista, com o saldo e a Loja, e aparece um ícone de "sem recompensa" ao lado dele. A loja é conferida a cada 10 minutos: se o streamer cadastrar a recompensa de novo, as contas voltam a assistir sozinhas.
+
 ## 25/11/2026
 
 ### Mudanças

@@ -115,4 +115,11 @@ export function setGameEnabled(game, enabled) {
   saveConfig();
 }
 
+// Descanso diário das contas de pontos (5h–8h de Brasília). Sem a chave, fica ligado.
+export const restEnabled = () => config.rest !== false;
+export function setRestConfig(enabled) {
+  config.rest = !!enabled;
+  saveConfig();
+}
+
 export const normalizeChannel = (name) => String(name).trim().toLowerCase().replace(/^#/, '');

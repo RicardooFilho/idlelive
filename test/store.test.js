@@ -124,3 +124,12 @@ test('jogos: ligados por padrão; desligar grava no config.json', () => {
   assert.equal(store.gameEnabled('lolidle'), true);
   assert.throws(() => store.setGameEnabled('outro', false), /Jogo desconhecido/);
 });
+
+test('descanso das contas: ligado sem a chave; desligar grava no config.json', () => {
+  store.config.rest = undefined;
+  assert.equal(store.restEnabled(), true);
+  store.setRestConfig(false);
+  assert.equal(store.restEnabled(), false);
+  assert.equal(JSON.parse(fs.readFileSync(file('config.json'), 'utf8')).rest, false);
+  store.setRestConfig(true);
+});

@@ -4,7 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { config, partnerChanges, kick, pointsAccounts, saveConfig, saveKick, savePoints, normalizeChannel, MAX_ACCOUNTS, GAMES, gameEnabled, setGameEnabled } from './src/store.js';
+import { config, partnerChanges, kick, pointsAccounts, saveConfig, saveKick, savePoints, normalizeChannel, MAX_ACCOUNTS, GAMES, gameEnabled, setGameEnabled, restEnabled, setRestConfig } from './src/store.js';
 import { fetchLive, fetchRewards, isNetworkError } from './src/twitch.js';
 import { fetchKickLive, fetchKickChannel, fetchKickRewards, resetKickToken } from './src/kick.js';
 import { RewardCheck } from './src/rewards.js';
@@ -15,7 +15,7 @@ import { autostartEnabled, setAutostart } from './src/autostart.js';
 import { PointsMiner } from './src/points.js';
 import { KickMiner } from './src/kickpoints.js';
 import { LolIdleMiner } from './src/lolidle.js';
-import { sleep } from './src/human.js';
+import { sleep, setRestEnabled } from './src/human.js';
 import { addEvent, recentEvents } from './src/events.js';
 import { Updater } from './src/update.js';
 import { addVoter, removeVoter, setVoterProfile, clearVoterProfiles, openVote, votesState } from './src/votes.js';
@@ -29,6 +29,9 @@ const CAN_RESTART = process.env.IDLELIVE_LAUNCHER === '1';
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 const PANEL_FILE = path.join(PUBLIC_DIR, 'index.html');
 const FAVICON_FILE = path.join(PUBLIC_DIR, 'favicon.ico');
+
+// Descanso das contas (Configurações → Geral): vale antes de qualquer conta começar.
+setRestEnabled(restEnabled());
 
 const log = (msg) => console.log(`[${new Date().toLocaleTimeString('pt-BR')}] ${msg}`);
 
@@ -355,6 +358,7 @@ function state() {
     canRestart: CAN_RESTART,
     update: updater.state(),
     games: Object.fromEntries(GAMES.map((g) => [g, gameEnabled(g)])),
+    rest: restEnabled(),
     channels: config.channels.map((name) => ({
       name,
       live: live.has(name),
@@ -470,6 +474,15 @@ async function handleApi(req, res, url) {
     await safeUpdateLive();
     kickScanAt = 0;
     await updateKickLive();
+    return send(res, 200, state());
+  }
+
+  // Descanso das 5h às 8h (Brasília) das contas de pontos: { enabled }. As contas veem a mudança na próxima volta do farm.
+  if (req.method === 'PUT' && resource === 'rest') {
+    const { enabled } = await readBody(req);
+    setRestConfig(enabled);
+    setRestEnabled(enabled);
+    log(enabled ? 'Descanso das 5h às 8h ligado' : 'Descanso das 5h às 8h desligado: as contas farmam o dia todo');
     return send(res, 200, state());
   }
 

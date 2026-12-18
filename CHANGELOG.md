@@ -2,6 +2,16 @@
 
 Mudanças do IdleLive, da mais recente para a mais antiga.
 
+## 17/12/2026
+
+### Novidades
+- **Calculadora do Pokeidle** (aba ao lado de Twitch e Kick): compara dois pokémons colados do jogo e diz qual manter no time, e calcula captura e Shiny, bônus de XP, Sacrifício e taxas.
+- **Descanso opcional:** em Configurações → Geral dá para desligar a pausa das 5h às 8h. As contas farmam o dia todo (uns 12% a mais), com um aviso de que isso aumenta o risco de punição.
+
+### Correções
+- Pedidos à Twitch e à Kick desistem depois de 30 segundos. Antes, uma conexão travada podia deixar a conta parada por uns 5 minutos.
+- Os follows na Kick saem um por vez entre todas as contas, com intervalo. Quando a Kick pede para ir mais devagar, todas param por um tempo (que dobra a cada novo pedido) em vez de marcar o canal como erro.
+
 ## 03/12/2026
 
 ### Novidades

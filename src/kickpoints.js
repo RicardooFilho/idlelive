@@ -20,6 +20,14 @@ const FOLLOW_CHECKS = 3; // leituras logo depois do follow em que a diferença d
 const SILENCE_LIMIT = 90 * 1000; // sem nada da Kick nesse tempo, a conexão está "morta" (PC hibernou, roteador caiu)
 const STABLE_AFTER = 60 * 1000; // a espera entre reconexões só volta ao mínimo depois de a conexão ficar de pé esse tempo
 
+// Todas as contas da Kick (dos dois jogos) saem do mesmo IP, e a Kick limita os follows por IP (responde 429).
+// Por isso os follows passam por uma fila única: um por vez entre todas as contas, com intervalo, e um 429 pausa
+// os follows de todo mundo (a pausa dobra a cada 429 seguido). O canal não é marcado como falha: tenta de novo depois.
+export const followGate = { busy: false, next: 0, pause: 0 };
+const FOLLOW_SHARED_GAP = [60 * 1000, 3 * 60 * 1000]; // entre o follow de uma conta e o de outra
+const FOLLOW_PAUSE = 15 * 60 * 1000; // primeira pausa depois de um 429
+const FOLLOW_PAUSE_MAX = 2 * 60 * 60 * 1000;
+
 // O farm da Kick serve aos dois jogos, cada um com as suas contas e canais. Muda só o texto:
 // os acontecimentos do LoLdle começam com "LoLdle:" (é assim que o painel separa os jogos) e,
 // no histórico, as contas do LoLdle não se misturam com as do Pokeidle (a mesma conta pode estar nos dois).
@@ -333,11 +341,14 @@ export class KickAccount {
   // Cada canal seguido fica anotado em kick.json: se a pessoa deixar de seguir depois, a conta não segue de novo.
   async followNext() {
     if (!this.farming || this.followBusy || Date.now() < this.nextFollow) return;
+    if (followGate.busy || Date.now() < followGate.next) return;
     const followed = this.account.followed ?? [];
     const rank = (slug) => (this.watches.has(slug) ? 0 : this.live.some((l) => l.slug === slug) ? 1 : 2);
     const slug = this.all.filter((s) => !followed.includes(s) && !this.followFailed.has(s)).sort((a, b) => rank(a) - rank(b))[0];
     if (!slug) return;
     this.followBusy = true;
+    followGate.busy = true;
+    let gap = FOLLOW_SHARED_GAP;
     try {
       // Saldo de antes do follow, para o bônus de follow não virar o saldo inicial (e sumir do histórico).
       if (this.channel(slug).balance === null) {
@@ -345,8 +356,10 @@ export class KickAccount {
         if (!this.active) return;
       }
       const now = await followKickChannel(slug, this.account.token);
+      followGate.pause = 0;
       this.account.followed = [...(this.account.followed ?? []), slug];
       saveKick();
+      if (!now) gap = [5 * 1000, 15 * 1000]; // já seguia: sem POST, a próxima conta não precisa esperar tanto
       if (now) {
         this.report('good', `seguiu #${slug}`, slug);
         // Lê o saldo logo depois: a diferença das próximas leituras vai para o histórico como follow.
@@ -357,11 +370,19 @@ export class KickAccount {
     } catch (err) {
       if (err.status === 401) return this.markRelink();
       if (isNetworkError(err)) return; // sem internet: tenta o mesmo canal na próxima vez
+      if (err.status === 429) {
+        followGate.pause = Math.min(followGate.pause ? followGate.pause * 2 : FOLLOW_PAUSE, FOLLOW_PAUSE_MAX);
+        gap = [followGate.pause, followGate.pause * 1.25];
+        this.log(`a Kick pediu para seguir mais devagar (#${slug}); os follows de todas as contas param por ~${Math.round(followGate.pause / 60000)} min`);
+        return;
+      }
       this.followFailed.add(slug);
       this.report('bad', `não deu para seguir #${slug} (${err.message})`, slug);
     } finally {
       this.followBusy = false;
       this.nextFollow = Date.now() + random(FOLLOW_GAP);
+      followGate.busy = false;
+      followGate.next = Date.now() + random(gap);
     }
   }
 

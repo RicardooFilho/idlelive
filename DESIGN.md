@@ -111,6 +111,7 @@ Todo espaço (`gap`, `padding`, `margin`) vem da escala do Web Awesome, que anda
 ### Janelas
 
 - Confirmação: sempre `ask({ title, text, ok, danger, brand, summary, alt })`, nunca `confirm()` ou `alert()` do navegador. O título é uma pergunta curta ("Remover fulano?"); o texto diz o que acontece e se dá para voltar atrás ("Dá para adicionar de novo depois."); o botão repete o verbo ("Remover", não "OK").
+- Explicação curta de um campo (o que cada opção de um seletor faz): ícone `circle-info` com a classe `.info-tip` ao lado do nome do campo e o texto num `<wa-tooltip for="…">`. O balão é escuro como os cards (`--wa-color-surface-raised`, borda, cantos de 10px, 12px de texto), e o que estiver em `<b>` fica na cor da seção. Explicação longa vai na janela "Como funciona".
 - Ajuda "Como funciona": `wa-dialog` com `light-dismiss`, largura `min(680px, 94vw)`, aberta por um `.help-btn` ⓘ ao lado do título. O conteúdo usa `.farm-help`: blocos `<section>` com `<h3>` (ícone + frase) e parágrafos curtos.
 - Toda janela tem `light-dismiss` (fecha clicando fora). Se ela precisar ser mais larga que o padrão, use `--width: min(<px>, 94vw)`, para caber no celular.
 

@@ -13,7 +13,7 @@ Tudo roda no seu próprio PC. Nada é enviado para servidores de terceiros além
 - A cada minuto vê quais parceiros estão ao vivo e quantas pessoas estão assistindo. Isso funciona sem vincular conta.
 - Vincula até 4 contas com o login oficial da Twitch, por código. Ele nunca pede a sua senha, e renova o login sozinho.
 - **Pontos do canal:** cada conta junta pontos nos canais oficiais ao vivo. Ela "assiste" até 2 lives por vez (o máximo que a Twitch conta por conta), escolhidas pelos saldos dela, e pega o bônus sozinha. Primeiro ela assiste uns 7 minutos de cada live nova, para manter a sequência (watch streak, que dá de 300 a 450 pontos extras). No resto do tempo, fica nas lives onde já tem mais pontos.
-- Age como uma pessoa: descansa das 5h às 8h (Brasília, uns 12% a menos de pontos), pega baús e Momentos depois de alguns segundos, e cada conta age num momento diferente.
+- Age como uma pessoa: descansa das 5h às 8h (Brasília, uns 12% a menos de pontos; dá para desligar em Configurações → Geral), pega baús e Momentos depois de alguns segundos, e cada conta age num momento diferente.
 - Pega os **Momentos** dos canais oficiais e o baú assim que a Twitch avisa.
 - Entra nas **raids** de um canal oficial para outro canal oficial, se a conta estava assistindo quem fez a raid.
 - **Segue todos os canais da lista**, um por vez a cada 3 a 10 minutos (só uma vez por canal: se você deixar de seguir, a conta não segue de novo).
@@ -21,11 +21,15 @@ Tudo roda no seu próprio PC. Nada é enviado para servidores de terceiros além
 - O botão **▶** ao lado de cada canal abre a live no navegador, na conta certa, para resgatar por lá.
 - Mostra o saldo em todos os canais da lista, ao vivo ou offline, quanto subiu desde que o painel abriu e quantos bônus foram pegos.
 
+**Calculadora do Pokeidle** (aba ao lado de Twitch e Kick)
+- Compara dois pokémons colados do jogo ("Copiar p/ ChatGPT") e diz qual manter no time.
+- Calcula a chance de captura e de Shiny, o bônus de XP, o Sacrifício e as taxas.
+
 **Kick**
 - Mostra o status ao vivo e o número de espectadores dos parceiros (pela API oficial, se você criar o app da Kick, ou canal por canal sem ele).
 - **Pontos do canal:** até 4 contas, cada uma "assiste" até 2 lives por vez em segundo plano, sempre as lives onde ela tem mais pontos. Na Kick os pontos vêm do tempo assistido e de um bônus ao seguir o canal.
 - Mesmas travas da Twitch: descanso das 5h às 8h (Brasília), tempos aleatórios e poucas leituras de saldo.
-- **Segue todos os canais da lista** aos poucos, como na Twitch.
+- **Segue todos os canais da lista** aos poucos, como na Twitch. Os follows de todas as contas da Kick saem um por vez, e se a Kick pedir para ir mais devagar, todas param por um tempo.
 - **Loja do canal:** como na Twitch, o botão de loja mostra as recompensas do Pokeidle e resgata pela conta que você escolher, sempre com confirmação.
 - O botão **▶** abre a live no navegador, no perfil da conta, para resgatar por lá.
 
